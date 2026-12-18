@@ -1,10 +1,12 @@
 import math,os
+R=range(2,38)
 def F(n):
- for p in range(2,38):
-  if n%p<1:return[p]if n==p else[p]+F(n//p)
+ if n<2:return[]
+ for p in R:
+  if n%p<1:return[p]+F(n//p)
  d=n-1;s=0
  while~d&1:d>>=1;s+=1
- for a in range(2,38):
+ for a in R:
   x=pow(a,d,n)
   if x%(n-1)<2:continue
   for _ in range(s-1):
@@ -12,10 +14,11 @@ def F(n):
    if x==n-1:break
   else:break
  else:return[n]
- for c in range(1,99):
+ g=lambda v:(v*v+c)%n
+ for c in range(99):
   x=y=c+1;d=1
   while d<2:
-   x=(x*x+c)%n;y=(y*y+c)%n;y=(y*y+c)%n;d=math.gcd(x-y,n)
+   x=g(x);y=g(g(y));d=math.gcd(x-y,n)
   if d<n:return F(d)+F(n//d)
 i=os.listdir('/input')[0]
 a=open('/input/'+i).read().split()[1:]
